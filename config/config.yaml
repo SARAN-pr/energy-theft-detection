@@ -1,0 +1,35 @@
+project:
+  name: "TANGEDCO Energy Theft Detection"
+  version: "1.0.0"
+
+hdfs:
+  base_path: "/user/tangedco/smart_meters"
+
+zones:
+  - id: "CHN-N"
+    name: "Chennai North"
+  - id: "CHN-S"
+    name: "Chennai South"
+  - id: "CHN-E"
+    name: "Chennai East"
+  - id: "CHN-W"
+    name: "Chennai West"
+  - id: "CHN-C"
+    name: "Chennai Central"
+
+data:
+  raw_csv_dir: "data/raw_csv"
+  clean_csv_dir: "data/clean_csv"
+  sample_meters: 500
+  months: 12
+
+model:
+  contamination: 0.12
+  theft_score_threshold: 0.65
+  results_output_path: "phase3_ml/results/theft_flags.csv"
+
+dashboard:
+  title: "TANGEDCO Energy Theft Detection Dashboard"
+  map_center_lat: 13.0827
+  map_center_lon: 80.2707
+  port: 8501
